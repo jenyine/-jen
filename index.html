@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب المعدل العام - نظام مسار المغربي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 15px;
+            min-width: 300px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn i {
+            margin-left: 8px;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        thead {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .result-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+        
+        .status {
+            font-size: 1.8rem;
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        .success {
+            background-color: #d5f4e6;
+            color: #27ae60;
+        }
+        
+        .fail {
+            background-color: #fde8e8;
+            color: #e74c3c;
+        }
+        
+        .image-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .empty-table {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .delete-btn {
+            background-color: transparent;
+            color: #e74c3c;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background-color: #fde8e8;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .col {
+                flex: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .result-value {
+                font-size: 2.8rem;
+            }
+        }
+        
+        .input-error {
+            border-color: #e74c3c !important;
+            background-color: #fde8e8;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+            </div>
+            <h1>حساب المعدل العام - نظام مسار المغربي</h1>
+            <p class="subtitle">أدخل موادك واحسب معدلك العام حسب نظام مسار المغربي</p>
+        </header>
+        
+        <div class="row">
+            <div class="col">
+                <div class="form-group">
+                    <label for="subjectName"><i class="fas fa-book"></i> اسم المادة</label>
+                    <input type="text" id="subjectName" placeholder="أدخل اسم المادة">
+                    <div class="error-message" id="nameError">يرجى إدخال اسم المادة</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="grade"><i class="fas fa-percentage"></i> النقطة (من 0 إلى 20)</label>
+                    <input type="number" id="grade" min="0" max="20" step="0.01" placeholder="أدخل النقطة">
+                    <div class="error-message" id="gradeError">يرجى إدخال نقطة صحيحة بين 0 و 20</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="coefficient"><i class="fas fa-weight-hanging"></i> المعامل</label>
+                    <select id="coefficient">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                    </select>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn" id="addSubject">
+                        <i class="fas fa-plus-circle"></i> إضافة مادة
+                    </button>
+                    <button class="btn btn-success" id="calculate">
+                        <i class="fas fa-calculator"></i> حساب المعدل
+                    </button>
+                    <button class="btn btn-danger" id="reset">
+                        <i class="fas fa-trash-alt"></i> مسح الكل
+                    </button>
+                </div>
+            </div>
+            
+            <div class="col">
+                <div class="image-section">
+                    <label for="imageUpload"><i class="fas fa-image"></i> أضف صورة (اختياري)</label>
+                    <input type="file" id="imageUpload" accept="image/png, image/jpeg">
+                    <img id="imagePreview" class="image-preview" alt="معاينة الصورة">
+                </div>
+                
+                <div id="subjectsTable">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المادة</th>
+                                <th>النقطة</th>
+                                <th>المعامل</th>
+                                <th>حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr class="empty-table">
+                                <td colspan="4">لا توجد مواد مضافة بعد. أضف موادك باستخدام النموذج.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div id="result" class="result-container" style="display: none;">
+            <h2><i class="fas fa-chart-line"></i> المعدل العام</h2>
+            <div class="result-value" id="averageValue">0.00</div>
+            <div class="status" id="status">غير محسوب</div>
+            <p style="margin-top: 20px; color: #7f8c8d;">
+                الصيغة: مجموع (النقطة × المعامل) ÷ مجموع المعاملات
+            </p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 حساب المعدل العام - نظام مسار المغربي | تم التطوير لتسهيل حساب المعدل للطلاب</p>
+    </footer>
+
+    <script>
+        // بيانات التطبيق
+        let subjects = [];
+        let totalCoefficient = 0;
+        let totalWeightedGrade = 0;
+        
+        // العناصر الرئيسية
+        const subjectNameInput = document.getElementById('subjectName');
+        const gradeInput = document.getElementById('grade');
+        const coefficientSelect = document.getElementById('coefficient');
+        const addButton = document.getElementById('addSubject');
+        const calculateButton = document.getElementById('calculate');
+        const resetButton = document.getElementById('reset');
+        const tableBody = document.getElementById('tableBody');
+        const resultContainer = document.getElementById('result');
+        const averageValue = document.getElementById('averageValue');
+        const statusElement = document.getElementById('status');
+        const imageUpload = document.getElementById('imageUpload');
+        const imagePreview = document.getElementById('imagePreview');
+        
+        // التحقق من صحة المدخلات
+        function validateInputs() {
+            let isValid = true;
+            
+            // التحقق من اسم المادة
+            if (!subjectNameInput.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                subjectNameInput.classList.add('input-error');
+                isValid = false;
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+                subjectNameInput.classList.remove('input-error');
+            }
+            
+            // التحقق من النقطة
+            const grade = parseFloat(gradeInput.value);
+            if (isNaN(grade) || grade < 0 || grade > 20) {
+                document.getElementById('gradeError').style.display = 'block';
+                gradeInput.classList.add('input-error');
+                isValid = false;
+            } else {
+                document.getElementById('gradeError').style.display = 'none';
+                gradeInput.classList.remove('input-error');
+            }
+            
+            return isValid;
+        }
+        
+        // إضافة مادة جديدة
+        function addSubject() {
+            if (!validateInputs()) return;
+            
+            const subject = {
+                name: subjectNameInput.value.trim(),
+                grade: parseFloat(gradeInput.value),
+                coefficient: parseInt(coefficientSelect.value),
+                id: Date.now() // معرف فريد للمادة
+            };
+            
+            subjects.push(subject);
+            updateSubjectsTable();
+            clearForm();
+        }
+        
+        // تحديث جدول المواد
+        function updateSubjectsTable() {
+            // إفراغ الجدول
+            tableBody.innerHTML = '';
+            
+            if (subjects.length === 0) {
+                tableBody.innerHTML = `
+                    <tr class="empty-table">
+                        <td colspan="4">لا توجد مواد مضافة بعد. أضف موادك باستخدام النموذج.</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // إضافة كل مادة إلى الجدول
+            subjects.forEach(subject => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${subject.name}</td>
+                    <td>${subject.grade.toFixed(2)}</td>
+                    <td>${subject.coefficient}</td>
+                    <td>
+                        <button class="delete-btn" data-id="${subject.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار الحذف
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteSubject(id);
+                });
+            });
+        }
+        
+        // حذف مادة
+        function deleteSubject(id) {
+            subjects = subjects.filter(subject => subject.id !== id);
+            updateSubjectsTable();
+        }
+        
+        // مسح النموذج
+        function clearForm() {
+            subjectNameInput.value = '';
+            gradeInput.value = '';
+            coefficientSelect.value = '1';
+            
+            // إزالة أخطاء التحقق
+            document.getElementById('nameError').style.display = 'none';
+            document.getElementById('gradeError').style.display = 'none';
+            subjectNameInput.classList.remove('input-error');
+            gradeInput.classList.remove('input-error');
+            
+            // التركيز على حقل اسم المادة
+            subjectNameInput.focus();
+        }
+        
+        // حساب المعدل العام
+        function calculateAverage() {
+            if (subjects.length === 0) {
+                alert('يرجى إضافة مواد قبل حساب المعدل');
+                return;
+            }
+            
+            // حساب مجموع المعاملات والنقاط الموزونة
+            totalCoefficient = 0;
+            totalWeightedGrade = 0;
+            
+            subjects.forEach(subject => {
+                totalCoefficient += subject.coefficient;
+                totalWeightedGrade += subject.grade * subject.coefficient;
+            });
+            
+            const average = totalWeightedGrade / totalCoefficient;
+            
+            // عرض النتيجة
+            averageValue.textContent = average.toFixed(2);
+            
+            // تحديد النتيجة
+            if (average >= 10) {
+                statusElement.textContent = 'ناجح';
+                statusElement.className = 'status success';
+            } else {
+                statusElement.textContent = 'راسب';
+                statusElement.className = 'status fail';
+            }
+            
+            // إظهار قسم النتيجة
+            resultContainer.style.display = 'block';
+        }
+        
+        // إعادة تعيين كل البيانات
+        function resetAll() {
+            if (subjects.length > 0 && !confirm('هل أنت متأكد من مسح جميع المواد والنتائج؟')) {
+                return;
+            }
+            
+            subjects = [];
+            totalCoefficient = 0;
+            totalWeightedGrade = 0;
+            
+            updateSubjectsTable();
+            resultContainer.style.display = 'none';
+            clearForm();
+            
+            // مسح الصورة المعروضة
+            imagePreview.style.display = 'none';
+            imageUpload.value = '';
+        }
+        
+        // عرض معاينة الصورة
+        function previewImage(event) {
+            const file = event.target.files[0];
+            
+            if (!file) return;
+            
+            // التحقق من نوع الملف
+            if (!file.type.match('image/jpeg') && !file.type.match('image/png')) {
+                alert('يرجى اختيار صورة بصيغة JPG أو PNG فقط');
+                imageUpload.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                imagePreview.style.display = 'block';
+            }
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // إضافة مستمعي الأحداث
+        addButton.addEventListener('click', addSubject);
+        
+        calculateButton.addEventListener('click', calculateAverage);
+        
+        resetButton.addEventListener('click', resetAll);
+        
+        // السماح بإضافة المواد بالضغط على Enter
+        subjectNameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addSubject();
+        });
+        
+        gradeInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addSubject();
+        });
+        
+        // إضافة معاينة الصورة
+        imageUpload.addEventListener('change', previewImage);
+        
+        // إضافة بيانات تجريبية للتوضيح
+        function addSampleData() {
+            subjects = [
+                { id: 1, name: 'الرياضيات', grade: 15.5, coefficient: 4 },
+                { id: 2, name: 'الفيزياء', grade: 13.0, coefficient: 3 },
+                { id: 3, name: 'اللغة العربية', grade: 16.0, coefficient: 2 },
+                { id: 4, name: 'اللغة الفرنسية', grade: 12.5, coefficient: 2 }
+            ];
+            
+            updateSubjectsTable();
+        }
+        
+        // إضافة بيانات تجريبية عند تحميل الصفحة (للتجربة)
+        window.addEventListener('DOMContentLoaded', addSampleData);
+    </script>
+</body>
+</html>
